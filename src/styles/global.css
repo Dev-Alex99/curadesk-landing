@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/*
+ * CuraDesk platform theme, "B · Acolhida":
+ * jade primary (600 = action, 700 = links/text), lavender accent (focus, selection),
+ * green-tinted neutrals and clinical semantics.
+ */
+:root {
+  color-scheme: light;
+  accent-color: var(--color-primary-600);
+}
+
+@theme {
+  --color-primary-50: #edfbf3;
+  --color-primary-100: #d7f5e6;
+  --color-primary-200: #b3e9ce;
+  --color-primary-300: #80dab1;
+  --color-primary-400: #3dbf8c;
+  --color-primary-500: #009f6e;
+  --color-primary-600: #028058;
+  --color-primary-700: #016747;
+  --color-primary-800: #035137;
+  --color-primary-900: #013c27;
+  --color-primary-950: #002819;
+
+  --color-neutral-50: #f4fcf9;
+  --color-neutral-100: #edf6f2;
+  --color-neutral-200: #e0e8e5;
+  --color-neutral-300: #ced6d3;
+  --color-neutral-400: #9ca4a0;
+  --color-neutral-500: #6e7572;
+  --color-neutral-600: #505754;
+  --color-neutral-700: #3c4340;
+  --color-neutral-800: #242b28;
+  --color-neutral-900: #141a18;
+  --color-neutral-950: #070d0a;
+
+  --color-accent-50: #f7f5fe;
+  --color-accent-100: #edeafd;
+  --color-accent-200: #dbd6f7;
+  --color-accent-300: #bfb2f9;
+  --color-accent-400: #a59bd9;
+  --color-accent-500: #877bbd;
+  --color-accent-600: #6d60a1;
+  --color-accent-700: #584c85;
+  --color-accent-800: #453b6b;
+  --color-accent-900: #332b50;
+  --color-accent-950: #211b36;
+
+  --color-danger-bg: #fef0ee;
+  --color-danger-border: #fec8c3;
+  --color-danger-solid: #ca0521;
+  --color-danger-text: #980316;
+
+  --color-warning-bg: #fdf1e5;
+  --color-warning-border: #f3d1aa;
+  --color-warning-solid: #fea92f;
+  --color-warning-text: #6f4502;
+
+  --color-success-bg: #ecf7e9;
+  --color-success-border: #c2e3b7;
+  --color-success-solid: #338004;
+  --color-success-text: #245f01;
+
+  --color-info-bg: #ecf4ff;
+  --color-info-border: #bfdafd;
+  --color-info-solid: #2a6cba;
+  --color-info-text: #19508f;
+
+  --color-accent: #bfb2f9;
+
+  --font-sans:
+    "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Sora Variable", "Sora", "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-neutral-300) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-neutral-50);
+    color: var(--color-neutral-900);
+    font-family: var(--font-sans);
+    caret-color: var(--color-primary-600);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  #seguranca :focus-visible {
+    outline-color: var(--color-accent-300);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-neutral-950);
+  }
+}
+
+/* Native accessible accordion transitions (progressive enhancement with interpolate-size) */
+@supports (interpolate-size: allow-keywords) {
+  .faq-accordion {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-accordion::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 260ms allow-discrete;
+  }
+
+  .faq-accordion[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-accordion::details-content {
+      transition: none;
+    }
+  }
+}
+
+/* Post-interaction form validation (:user-invalid + explicit aria-invalid) */
+.field-input:user-invalid,
+.field-input[aria-invalid="true"] {
+  border-color: var(--color-danger-solid);
+  background-color: var(--color-danger-bg);
+}
+
+.field-input:user-invalid + .field-error,
+.field-input[aria-invalid="true"] + .field-error {
+  display: block;
+}
+
+/* Subtle authored entrance for the hero clinical flow */
+@keyframes hero-card-settle {
+  from {
+    opacity: 0.85;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-settle {
+  animation: hero-card-settle 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-settle {
+    animation: none;
+  }
+}

@@ -1,0 +1,47 @@
+---
+// Lightweight, honest LGPD notice: zero third-party trackers are loaded.
+---
+
+<aside
+  id="lgpd-banner"
+  aria-label="Aviso de privacidade e cookies"
+  hidden
+  class="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl rounded-2xl border border-neutral-200 bg-white/95 p-4 shadow-[0_16px_44px_rgba(7,13,10,0.12)] backdrop-blur-md sm:flex sm:items-center sm:justify-between sm:gap-5 sm:px-5"
+>
+  <p class="text-sm leading-relaxed text-neutral-700">
+    Este site não utiliza cookies de rastreamento ou publicidade de terceiros. Armazenamos apenas sua preferência de fechamento deste aviso.
+    <a href="/privacidade/" class="ml-1 font-medium text-primary-700 underline hover:text-primary-800">
+      Política de Privacidade
+    </a>
+  </p>
+  <button
+    type="button"
+    id="lgpd-accept"
+    class="mt-3 w-full shrink-0 cursor-pointer rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700 sm:mt-0 sm:w-auto"
+  >
+    Entendi
+  </button>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'curadesk_lgpd_notice_v1';
+  const banner = document.getElementById('lgpd-banner');
+  const acceptBtn = document.getElementById('lgpd-accept');
+
+  try {
+    if (banner && !localStorage.getItem(STORAGE_KEY)) {
+      banner.hidden = false;
+    }
+  } catch {
+    if (banner) banner.hidden = false;
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, 'acknowledged');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    if (banner) banner.hidden = true;
+  });
+</script>

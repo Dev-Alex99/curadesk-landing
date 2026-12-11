@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+*.log
+BRIEF.md
+b-acolhida-*.svg
+Dockerfile
+nginx.conf
+README.md
+scripts

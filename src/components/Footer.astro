@@ -1,0 +1,51 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { SITE, buildWhatsAppUrl } from '../lib/site';
+
+const whatsappHref = buildWhatsAppUrl(
+  'Olá! Gostaria de conversar sobre o CuraDesk para a minha clínica.'
+);
+---
+
+<footer class="border-t border-neutral-200 bg-neutral-50 py-14 text-sm text-neutral-600">
+  <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+    <div class="flex flex-col justify-between gap-8 border-b border-neutral-200 pb-8 md:flex-row md:items-center">
+      <div class="space-y-2.5">
+        <a href="/" aria-label="CuraDesk">
+          <BrandLogo size="sm" />
+        </a>
+        <p class="max-w-md text-sm text-neutral-600">
+          Plataforma brasileira de gestão clínica e prontuário eletrônico multiclínica.
+        </p>
+      </div>
+
+      <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-7 gap-y-3 font-medium text-neutral-700">
+        <a href={SITE.appUrl} class="no-underline transition-colors hover:text-primary-700">
+          Entrar no app
+        </a>
+        <a href="/#funcionalidades" class="no-underline transition-colors hover:text-primary-700">
+          Funcionalidades
+        </a>
+        <a href="/#planos" class="no-underline transition-colors hover:text-primary-700">
+          Planos
+        </a>
+        <a href="/privacidade/" class="no-underline transition-colors hover:text-primary-700">
+          Política de Privacidade (LGPD)
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="no-underline transition-colors hover:text-primary-700"
+        >
+          WhatsApp {SITE.whatsappDisplay}
+        </a>
+      </nav>
+    </div>
+
+    <div class="mt-6 flex flex-col justify-between gap-2 text-xs text-neutral-600 sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} CuraDesk. Todos os direitos reservados.</p>
+      <p>Dados clínicos hospedados no Brasil.</p>
+    </div>
+  </div>
+</footer>

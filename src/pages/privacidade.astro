@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, buildWhatsAppUrl } from '../lib/site';
+
+const whatsappPrivacy = buildWhatsAppUrl(
+  'Olá! Tenho uma dúvida sobre a Política de Privacidade (LGPD) do CuraDesk.'
+);
+---
+
+<BaseLayout
+  title="Política de Privacidade (LGPD) — CuraDesk"
+  description="Como o site institucional do CuraDesk (curadesk.com.br) trata dados pessoais e cookies em conformidade com a LGPD."
+  canonicalPath="/privacidade/"
+>
+  <Header isHome={false} />
+
+  <main id="conteudo-principal" class="flex-1 py-16 sm:py-20">
+    <article class="mx-auto max-w-[780px] px-5 sm:px-6">
+      <a href="/" class="text-sm font-medium text-primary-700 no-underline hover:underline">
+        ← Voltar para a página inicial
+      </a>
+
+      <h1 class="mt-6 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.14] font-semibold text-neutral-950">
+        Política de Privacidade e LGPD
+      </h1>
+      <p class="mt-3 text-sm text-neutral-600">Última atualização: dezembro de 2026</p>
+
+      <div class="mt-10 space-y-8 text-[15.5px] leading-relaxed text-neutral-700">
+        <section class="space-y-2.5">
+          <h2 class="text-xl font-semibold text-neutral-950">1. Sobre este site</h2>
+          <p>
+            Esta política descreve como o site comercial do <strong>CuraDesk</strong> (<code class="text-sm">curadesk.com.br</code>) trata informações de visitantes, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD).
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-xl font-semibold text-neutral-950">2. Cookies e rastreadores</h2>
+          <p>
+            O site <code class="text-sm">curadesk.com.br</code> <strong>não utiliza cookies de publicidade, pixels de terceiros ou ferramentas de rastreamento comportamental</strong>. Utilizamos apenas o armazenamento local do navegador (<code class="text-sm">localStorage</code>) para lembrar que você fechou o aviso de privacidade.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-xl font-semibold text-neutral-950">3. Dados informados ao solicitar demonstração</h2>
+          <p>
+            Ao preencher o formulário de solicitação de demonstração ou iniciar conversa pelo WhatsApp, você fornece voluntariamente informações como nome, nome da clínica, especialidade e porte da equipe. Esses dados são utilizados exclusivamente para responder à sua solicitação de contato e agendar a apresentação da plataforma.
+          </p>
+          <p>
+            Os dados digitados no formulário deste site não são gravados em bancos de dados de terceiros pelo site: eles apenas montam a mensagem que você escolhe enviar diretamente pelo WhatsApp. Uma vez enviada a mensagem pelo WhatsApp, o tráfego da conversa também passa a ser regido pela política de privacidade do próprio WhatsApp.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-xl font-semibold text-neutral-950">4. Dados clínicos na plataforma CuraDesk</h2>
+          <p>
+            Na aplicação principal (<code class="text-sm">app.curadesk.com.br</code>), cada clínica atua como controladora dos dados de seus pacientes, com dados isolados por clínica, verificação em duas etapas, auditoria de acessos, prontuário de psicologia criptografado e hospedagem no Brasil.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="text-xl font-semibold text-neutral-950">5. Direitos do titular e contato</h2>
+          <p>
+            Você pode solicitar esclarecimentos, correção ou exclusão de dados compartilhados durante o atendimento comercial a qualquer momento entrando em contato pelo WhatsApp{' '}
+            <a
+              href={whatsappPrivacy}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-primary-700 underline hover:text-primary-800"
+            >
+              {SITE.whatsappDisplay}
+            </a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

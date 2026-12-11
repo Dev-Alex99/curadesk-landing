@@ -1,0 +1,44 @@
+---
+interface Props {
+  tone?: 'light' | 'dark';
+  size?: 'sm' | 'md';
+  showWordmark?: boolean;
+}
+
+const { tone = 'light', size = 'md', showWordmark = true } = Astro.props;
+const markSize = size === 'sm' ? 30 : 34;
+const isDark = tone === 'dark';
+---
+
+<span class="inline-flex items-center gap-2.5 select-none">
+  <svg
+    width={markSize}
+    height={markSize}
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <path
+      d="M24 7C14.6112 7 7 14.6112 7 24C7 33.3888 14.6112 41 24 41V32.5C19.3056 32.5 15.5 28.6944 15.5 24C15.5 19.3056 19.3056 15.5 24 15.5H37.5C35.2 10.5 30 7 24 7Z"
+      fill={isDark ? '#009f6e' : '#028058'}
+    />
+    <path
+      d="M24 41C33.3888 41 41 33.3888 41 24C41 21.8 40.55 19.7 39.75 17.8H29.5C31.3 19.3 32.5 21.5 32.5 24C32.5 28.6944 28.6944 32.5 24 32.5V41Z"
+      fill="#bfb2f9"
+    />
+    <circle cx="24" cy="24" r="4" fill={isDark ? '#80dab1' : '#009f6e'} />
+  </svg>
+  {
+    showWordmark && (
+      <span
+        class:list={[
+          'font-display font-semibold tracking-[-0.03em] leading-none',
+          size === 'sm' ? 'text-[1.25rem]' : 'text-[1.4rem]',
+        ]}
+      >
+        <span class={isDark ? 'text-neutral-50' : 'text-neutral-950'}>Cura</span><span class={isDark ? 'text-primary-300' : 'text-primary-600'}>Desk</span>
+      </span>
+    )
+  }
+</span>
