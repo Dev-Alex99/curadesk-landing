@@ -7,6 +7,5 @@ dist
 BRIEF.md
 b-acolhida-*.svg
 Dockerfile
-nginx.conf
 README.md
 scripts
